@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Math Mastery — Complete Tutor Course</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+:root {
+  --yellow:#FFE03D;--orange:#FF6B35;--coral:#FF4A6B;--teal:#00C9A7;
+  --navy:#0D1B2A;--ink:#1a1a2e;--white:#FFFDF7;--light:#FFF8E7;
+  --muted:#8b8b9a;--border:#e8e0d0;
+  --mod1:#FF6B35;--mod2:#00C9A7;--mod3:#FF4A6B;--mod4:#7B5EA7;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);overflow-x:hidden;}
+#sidebar{position:fixed;left:0;top:0;bottom:0;width:280px;background:var(--navy);overflow-y:auto;z-index:100;padding-bottom:40px;}
+#sidebar::-webkit-scrollbar{width:4px;}
+#sidebar::-webkit-scrollbar-thumb{background:#ffffff22;border-radius:2px;}
+.sidebar-logo{padding:28px 24px 20px;border-bottom:1px solid #ffffff15;}
+.sidebar-logo h1{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:var(--yellow);line-height:1.2;}
+.sidebar-logo p{font-size:0.72rem;color:#ffffff60;margin-top:4px;letter-spacing:.05em;text-transform:uppercase;}
+.home-btn{display:block;margin:20px 20px 0;padding:10px 16px;background:var(--yellow);color:var(--navy);border-radius:8px;font-size:.8rem;font-weight:600;text-align:center;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;width:calc(100% - 40px);}
+.home-btn:hover{background:#ffd700;}
+.nav-module{margin-top:8px;}
+.nav-module-header{display:flex;align-items:center;gap:10px;padding:12px 20px 8px;cursor:pointer;}
+.nav-mod-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.nav-module-header span{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#ffffff80;}
+.nav-lessons{display:none;}
+.nav-lessons.open{display:block;}
+.nav-lesson{display:block;padding:8px 20px 8px 44px;font-size:.8rem;color:#ffffff70;cursor:pointer;border-left:2px solid transparent;transition:all .15s;line-height:1.3;}
+.nav-lesson:hover{color:#fff;background:#ffffff0d;}
+.nav-lesson.active{color:var(--yellow);border-left-color:var(--yellow);background:#ffffff08;}
+#main{margin-left:280px;min-height:100vh;}
+.page{display:none;}
+.page.active{display:block;}
+/* HOME */
+#home-page{padding:60px 60px 80px;}
+.hero{background:var(--navy);border-radius:24px;padding:60px;margin-bottom:60px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;background:var(--yellow);border-radius:50%;opacity:.08;}
+.hero-tag{display:inline-block;background:var(--yellow);color:var(--navy);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:20px;}
+.hero h2{font-family:'Fraunces',serif;font-size:3.2rem;font-weight:900;color:var(--white);line-height:1.1;margin-bottom:16px;}
+.hero h2 em{color:var(--yellow);font-style:normal;}
+.hero p{color:#ffffffaa;font-size:1.05rem;max-width:540px;line-height:1.6;}
+.stats-row{display:flex;gap:24px;margin-top:40px;flex-wrap:wrap;}
+.stat{background:#ffffff10;border:1px solid #ffffff18;border-radius:12px;padding:16px 24px;}
+.stat-num{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:900;color:var(--yellow);}
+.stat-label{font-size:.75rem;color:#ffffff70;margin-top:2px;}
+.modules-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.module-card{border-radius:20px;padding:36px;cursor:pointer;transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden;}
+.module-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.12);}
+.module-card::after{content:'';position:absolute;bottom:-30px;right:-30px;width:120px;height:120px;background:#ffffff15;border-radius:50%;}
+.mc-1{background:linear-gradient(135deg,#FF6B35,#ff9500);}
+.mc-2{background:linear-gradient(135deg,#00C9A7,#00b4d8);}
+.mc-3{background:linear-gradient(135deg,#FF4A6B,#c9184a);}
+.mc-4{background:linear-gradient(135deg,#7B5EA7,#4361ee);}
+.mc-num{font-family:'Fraunces',serif;font-size:3.5rem;font-weight:900;color:#ffffff30;line-height:1;margin-bottom:8px;}
+.module-card h3{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:700;color:white;margin-bottom:8px;}
+.module-card p{font-size:.85rem;color:#ffffffcc;line-height:1.5;}
+.mc-meta{margin-top:20px;display:flex;gap:12px;flex-wrap:wrap;}
+.mc-tag{background:#ffffff22;color:white;font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:12px;}
+/* MODULE */
+#module-page{padding:60px 60px 80px;}
+.module-page-header{border-radius:20px;padding:48px;margin-bottom:48px;color:white;}
+.mod-header-tag{display:inline-block;background:#ffffff25;color:white;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px;}
+.module-page-header h2{font-family:'Fraunces',serif;font-size:2.4rem;font-weight:900;margin-bottom:12px;}
+.module-page-header p{opacity:.85;font-size:1rem;max-width:560px;line-height:1.6;}
+.lessons-list{display:flex;flex-direction:column;gap:16px;}
+.lesson-card{background:white;border:2px solid var(--border);border-radius:16px;padding:28px 32px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:24px;}
+.lesson-card:hover{border-color:var(--orange);transform:translateX(4px);box-shadow:0 8px 24px rgba(0,0,0,.07);}
+.lesson-num{font-family:'Fraunces',serif;font-size:1.6rem;font-weight:900;min-width:48px;line-height:1;}
+.lesson-info h4{font-size:1.05rem;font-weight:600;margin-bottom:4px;}
+.lesson-info p{font-size:.82rem;color:var(--muted);line-height:1.4;}
+.lesson-arrow{margin-left:auto;font-size:1.4rem;color:var(--muted);}
+/* LESSON */
+#lesson-page{padding:60px 60px 80px;}
+.lesson-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:40px;gap:20px;}
+.lesson-badge{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;border-radius:20px;color:white;margin-bottom:12px;}
+.lesson-header h2{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;line-height:1.2;}
+.back-btn{background:var(--light);border:2px solid var(--border);border-radius:10px;padding:10px 20px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0;transition:all .15s;}
+.back-btn:hover{background:var(--border);}
+.concept-box{background:var(--light);border-left:5px solid var(--orange);border-radius:0 16px 16px 0;padding:28px 32px;margin-bottom:40px;}
+.concept-box h3{font-family:'Fraunces',serif;font-size:1.1rem;font-weight:700;margin-bottom:14px;color:var(--ink);}
+.concept-box p,.concept-box li{font-size:.92rem;line-height:1.7;color:#333;}
+.concept-box ul{padding-left:20px;margin-top:8px;}
+.concept-box li{margin-bottom:6px;}
+.formula{background:white;border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-top:14px;font-family:'Fraunces',serif;font-size:1rem;font-weight:600;color:var(--ink);}
+.practice-section h3{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid var(--border);}
+.problem-card{background:white;border:2px solid var(--border);border-radius:16px;padding:28px 32px;margin-bottom:20px;transition:border-color .2s;}
+.problem-card.answered{border-color:var(--teal);}
+.problem-num{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;}
+.problem-text{font-size:.97rem;line-height:1.65;margin-bottom:20px;font-weight:500;}
+.choices{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.choice{display:flex;align-items:flex-start;gap:14px;padding:12px 16px;border:2px solid var(--border);border-radius:10px;cursor:pointer;transition:all .15s;font-size:.92rem;line-height:1.4;}
+.choice:hover{border-color:var(--orange);background:#fff8f5;}
+.choice.selected{border-color:var(--orange);background:#fff3ec;}
+.choice.correct{border-color:var(--teal);background:#e8faf6;}
+.choice.wrong{border-color:var(--coral);background:#fff0f3;}
+.choice-letter{width:24px;height:24px;border-radius:50%;background:var(--light);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex-shrink:0;transition:all .15s;}
+.choice.selected .choice-letter{background:var(--orange);border-color:var(--orange);color:white;}
+.choice.correct .choice-letter{background:var(--teal);border-color:var(--teal);color:white;}
+.choice.wrong .choice-letter{background:var(--coral);border-color:var(--coral);color:white;}
+.check-btn{background:var(--navy);color:white;border:none;border-radius:10px;padding:11px 24px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .15s;display:none;}
+.check-btn:hover{background:#1e3050;}
+.explanation{display:none;margin-top:16px;padding:16px 20px;border-radius:12px;font-size:.88rem;line-height:1.65;}
+.explanation.correct-exp{background:#e8faf6;border-left:4px solid var(--teal);}
+.explanation.wrong-exp{background:#fff0f3;border-left:4px solid var(--coral);}
+.explanation strong{font-weight:700;display:block;margin-bottom:4px;}
+.lesson-nav{display:flex;gap:16px;margin-top:48px;padding-top:32px;border-top:2px solid var(--border);}
+.nav-lesson-btn{padding:14px 28px;border-radius:12px;font-size:.9rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;border:2px solid var(--border);background:white;transition:all .15s;}
+.nav-lesson-btn:hover{border-color:var(--orange);background:var(--light);}
+.nav-lesson-btn.primary{background:var(--navy);color:white;border-color:var(--navy);}
+.nav-lesson-btn.primary:hover{background:#1e3050;}
+.menu-toggle{display:none;position:fixed;top:16px;left:16px;z-index:200;width:44px;height:44px;background:var(--navy);border:none;border-radius:10px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;}
+.menu-toggle span{width:22px;height:2px;background:white;border-radius:2px;}
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);transition:transform .3s;}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;}
+  #home-page,#module-page,#lesson-page{padding:72px 24px 60px;}
+  .hero{padding:36px;}
+  .hero h2{font-size:2rem;}
+  .modules-grid{grid-template-columns:1fr;}
+  .menu-toggle{display:flex;}
+}
+</style>
+</head>
+<body>
+<button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+<nav id="sidebar">
+  <div class="sidebar-logo"><h1>SAT Math<br>Mastery</h1><p>Complete Tutor Course</p></div>
+  <button class="home-btn" id="homeBtn">⌂ Course Home</button>
+  <div id="nav-content"></div>
+</nav>
+<div id="main">
+  <div id="home-page" class="page active">
+    <div class="hero">
+      <div class="hero-tag">📐 Digital SAT · 2025–2026</div>
+      <h2>SAT Math<br><em>Complete</em> Course</h2>
+      <p>Every concept tested on the Digital SAT Math — 4 modules, concise lessons, and SAT-style practice problems with full explanations.</p>
+      <div class="stats-row">
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Core Modules</div></div>
+        <div class="stat"><div class="stat-num" id="statLessons">0</div><div class="stat-label">Lessons</div></div>
+        <div class="stat"><div class="stat-num" id="statProblems">0</div><div class="stat-label">Practice Problems</div></div>
+        <div class="stat"><div class="stat-num">800</div><div class="stat-label">Max Score</div></div>
+      </div>
+    </div>
+    <div class="modules-grid" id="modulesGrid"></div>
+  </div>
+  <div id="module-page" class="page">
+    <div id="moduleHeader" class="module-page-header"></div>
+    <div id="lessonsList" class="lessons-list"></div>
+  </div>
+  <div id="lesson-page" class="page">
+    <div id="lessonContent"></div>
+  </div>
+</div>
+<script>
+const COURSE = { modules: [
+{id:0, title:"Algebra", gradient:"linear-gradient(135deg,#FF6B35,#ff9500)", dot:"#FF6B35",
+ desc:"Linear equations, inequalities, systems, and linear functions. The largest domain — over 30% of your SAT score.",
+ tags:["~13–15 Questions","~35% of Score","Highest Priority"],
+ lessons:[
+  {title:"Linear Equations in One Variable", summary:"Solving and interpreting single-variable linear equations",
+   concept:"<p>A linear equation has the form <strong>ax + b = c</strong>. Isolate the variable using inverse operations — move constants to one side, variable terms to the other. Watch for special cases: if both sides simplify to the same expression, there are infinitely many solutions; if they simplify to a contradiction (like 3 = 5), there is no solution.</p><ul><li>Distribute before combining like terms</li><li>Move variable terms to one side, constants to the other</li><li>Check: plug your answer back in to verify</li></ul><div class='formula'>ax + b = c &rarr; x = (c &minus; b) / a</div>",
+   problems:[
+    {q:"If 3x &minus; 7 = 14, what is the value of x?", ch:["3","5","7","9"], ans:2, exp:"Add 7: 3x = 21. Divide by 3: x = 7."},
+    {q:"If 2(x + 4) = 18, what is x?", ch:["5","7","9","13"], ans:0, exp:"Distribute: 2x + 8 = 18. Subtract 8: 2x = 10. Divide by 2: x = 5."},
+    {q:"For what value of x is 5x + 3 = 3x + 11?", ch:["2","4","6","8"], ans:1, exp:"Subtract 3x: 2x + 3 = 11. Subtract 3: 2x = 8. x = 4."},
+    {q:"The equation 4(x &minus; 1) = 4x &minus; 4 has how many solutions?", ch:["No solution","Exactly one","Exactly two","Infinitely many"], ans:3, exp:"Distribute: 4x &minus; 4 = 4x &minus; 4. Always true &mdash; infinitely many solutions."},
+    {q:"If x/3 + 5 = 9, what is x?", ch:["4","8","12","15"], ans:2, exp:"Subtract 5: x/3 = 4. Multiply by 3: x = 12."},
+    {q:"A store sells pencils for $0.50 each. If Mia spends $7.50 total, how many pencils did she buy?", ch:["12","14","15","18"], ans:2, exp:"0.50n = 7.50 &rarr; n = 15."}
+   ]},
+  {title:"Linear Functions & Graphs", summary:"Slope, intercepts, and interpreting y = mx + b",
+   concept:"<p>A linear function has the form <strong>y = mx + b</strong>. The slope m is the rate of change; b is the y-intercept. The SAT tests this in graphs, tables, and word problems — all testing the same underlying equation.</p><ul><li><strong>Slope</strong> = rise/run = (y&sub2; &minus; y&sub1;) / (x&sub2; &minus; x&sub1;)</li><li>Positive slope: line rises left to right; Negative slope: falls left to right</li><li>Slope = 0: horizontal line; Undefined slope: vertical line</li><li>Point-slope form: y &minus; y&sub1; = m(x &minus; x&sub1;)</li></ul><div class='formula'>y = mx + b &nbsp;|&nbsp; Slope = &Delta;y / &Delta;x</div>",
+   problems:[
+    {q:"What is the slope of the line through (2, 5) and (6, 13)?", ch:["1","2","3","4"], ans:1, exp:"Slope = (13&minus;5)/(6&minus;2) = 8/4 = 2."},
+    {q:"A line has equation y = &minus;3x + 7. What is its y-intercept?", ch:["&minus;3","3","7","&minus;7"], ans:2, exp:"In y = mx + b, b is the y-intercept. Here b = 7."},
+    {q:"Which equation represents a line parallel to y = 4x &minus; 1?", ch:["y = &minus;4x + 2","y = (1/4)x &minus; 1","y = 4x + 9","y = &minus;(1/4)x + 1"], ans:2, exp:"Parallel lines have equal slopes. y = 4x + 9 has slope 4."},
+    {q:"A linear function f satisfies f(0) = 3 and f(2) = 9. What is f(5)?", ch:["15","18","21","12"], ans:1, exp:"Slope = (9&minus;3)/2 = 3. Equation: y = 3x + 3. f(5) = 15 + 3 = 18."},
+    {q:"A taxi charges a $2.50 base fee plus $1.75 per mile. Which function models total cost C for m miles?", ch:["C = 1.75 + 2.50m","C = 2.50 + 1.75m","C = 4.25m","C = 1.75m &minus; 2.50"], ans:1, exp:"Base fee = y-intercept = $2.50; per-mile rate = slope = $1.75."},
+    {q:"The x-intercept of 2y + 6x = 12 is:", ch:["2","&minus;2","6","&minus;6"], ans:0, exp:"Set y = 0: 6x = 12 &rarr; x = 2."}
+   ]},
+  {title:"Linear Inequalities", summary:"Solving, graphing, and interpreting inequalities",
+   concept:"<p>Linear inequalities work exactly like equations with one critical exception: <strong>when you multiply or divide both sides by a negative number, flip the inequality sign.</strong></p><ul><li>Solve algebraically the same way as equations</li><li>Open circle = strict (&lt; or &gt;); Closed circle = inclusive (&le; or &ge;)</li><li>On a graph: dashed line = strict inequality; solid line = inclusive. Shade the side that satisfies the inequality</li></ul><div class='formula'>If &minus;2x &gt; 4, then x &lt; &minus;2 (flip!)</div>",
+   problems:[
+    {q:"What values of x satisfy 3x &minus; 5 &gt; 7?", ch:["x &gt; 4","x &lt; 4","x &gt; 2","x &lt; 2"], ans:0, exp:"Add 5: 3x &gt; 12. Divide by 3: x &gt; 4."},
+    {q:"What values of x satisfy &minus;4x &le; 20?", ch:["x &le; &minus;5","x &ge; &minus;5","x &le; 5","x &ge; 5"], ans:1, exp:"Divide by &minus;4 and flip the sign: x &ge; &minus;5."},
+    {q:"Which of the following is a solution to 2x + 3 &lt; 11?", ch:["5","6","3","7"], ans:2, exp:"2x &lt; 8 &rarr; x &lt; 4. Only x = 3 satisfies x &lt; 4. The others (5, 6, 7) are all &ge; 4."},
+    {q:"A school requires students to read at least 20 books per year. If Maya has read b books, which inequality represents this?", ch:["b &lt; 20","b &gt; 20","b &le; 20","b &ge; 20"], ans:3, exp:"'At least 20' means b &ge; 20."},
+    {q:"Which describes x &le; 3 on a number line?", ch:["Open circle at 3, shaded right","Closed circle at 3, shaded left","Open circle at 3, shaded left","Closed circle at 3, shaded right"], ans:1, exp:"&le; uses a closed circle (includes 3) and shades left (values less than or equal to 3)."}
+   ]},
+  {title:"Systems of Linear Equations", summary:"Substitution, elimination, and number of solutions",
+   concept:"<p>A system of two linear equations has three possible outcomes: <strong>one solution</strong> (lines intersect), <strong>no solution</strong> (parallel lines), or <strong>infinitely many solutions</strong> (same line). The SAT often asks for the value of an expression like x + y rather than x and y individually.</p><ul><li><strong>Substitution:</strong> solve one equation for a variable, plug into the other</li><li><strong>Elimination:</strong> add/subtract equations to cancel one variable</li><li>Same slope + different intercepts = no solution; same line = infinite solutions</li></ul><div class='formula'>Parallel: same slope, different intercepts &rarr; No Solution</div>",
+   problems:[
+    {q:"If x + y = 10 and x &minus; y = 4, what is x?", ch:["3","5","7","9"], ans:2, exp:"Add the equations: 2x = 14, so x = 7."},
+    {q:"If 2x + y = 8 and y = x &minus; 1, what is x?", ch:["2","3","4","5"], ans:1, exp:"Substitute: 2x + (x&minus;1) = 8 &rarr; 3x = 9 &rarr; x = 3."},
+    {q:"Which system has no solution?", ch:["y = 2x+1 and y = 2x+1","y = 2x+1 and y = 2x&minus;3","y = 2x+1 and y = 3x+1","y = x+2 and y = &minus;x+2"], ans:1, exp:"Same slope (m=2) but different y-intercepts &rarr; parallel lines &rarr; no solution."},
+    {q:"A store sells apples for $1 and oranges for $2. If 10 fruits cost $14 total, how many apples?", ch:["4","5","6","7"], ans:2, exp:"a + o = 10; a + 2o = 14. Subtract: o = 4, so a = 6."},
+    {q:"If 3x + 2y = 12 and 3x &minus; 2y = 6, what is 6x?", ch:["9","12","18","24"], ans:2, exp:"Add equations: 6x = 18. No need to find x separately."},
+    {q:"For what value of k does kx + 2y = 6 and 4x + 8y = 24 have infinitely many solutions?", ch:["1","2","4","8"], ans:0, exp:"Divide second equation by 4: x + 2y = 6. For identical equations, k = 1."}
+   ]},
+  {title:"Systems of Inequalities & Modeling", summary:"Graphing systems and real-world inequality models",
+   concept:"<p>In a system of inequalities, a point is a solution only if it satisfies ALL inequalities simultaneously. On a graph, this is the overlapping shaded region. The SAT commonly presents these as word problems with constraints.</p><ul><li>Test a point (usually the origin) to determine which side to shade</li><li>'At most' &rarr; &le;, 'at least' &rarr; &ge;, 'less than' &rarr; &lt;, 'more than' &rarr; &gt;</li><li>Constraint problems: set up inequalities from given conditions and find valid combinations</li></ul>",
+   problems:[
+    {q:"Which point satisfies both y &gt; x and y &lt; &minus;x + 6?", ch:["(4, 3)","(1, 3)","(3, 4)","(0, 0)"], ans:1, exp:"Test (1,3): 3 &gt; 1 &check; and 3 &lt; 5 &check;. Both satisfied."},
+    {q:"A student can spend at most $50. Books cost $8 and pens cost $2. If she buys 3 books, max pens?", ch:["10","13","17","20"], ans:1, exp:"8(3) + 2p &le; 50 &rarr; 24 + 2p &le; 50 &rarr; 2p &le; 26 &rarr; p &le; 13."},
+    {q:"Which inequality means 'n is at most 15 more than twice m'?", ch:["n &le; 2m + 15","n &ge; 2m + 15","n &le; 2m &minus; 15","n &lt; 2m + 15"], ans:0, exp:"'At most' means &le;. n &le; 2m + 15."},
+    {q:"If x &gt; 0 and y &gt; 0 and x + y &le; 8, which point is NOT a solution?", ch:["(3, 4)","(1, 7)","(4, 5)","(2, 2)"], ans:2, exp:"(4,5): x+y = 9 &gt; 8. Violates x + y &le; 8."},
+    {q:"A gym charges $10/visit or $50/month unlimited. To save with a membership, minimum visits needed:", ch:["4","5","6","7"], ans:2, exp:"10v &gt; 50 &rarr; v &gt; 5. At least 6 visits makes membership worthwhile."}
+   ]}
+ ]},
+{id:1, title:"Advanced Math", gradient:"linear-gradient(135deg,#00C9A7,#00b4d8)", dot:"#00C9A7",
+ desc:"Quadratics, polynomials, exponential functions, rational/radical equations, and function notation. The college-readiness domain.",
+ tags:["~13–15 Questions","~35% of Score","High Priority"],
+ lessons:[
+  {title:"Quadratic Equations", summary:"Factoring, quadratic formula, and vertex form",
+   concept:"<p>Quadratic equations have the form <strong>ax&sup2; + bx + c = 0</strong>. Three solving strategies: factoring, the quadratic formula, or completing the square. The <strong>discriminant</strong> (b&sup2; &minus; 4ac) tells you the number of real solutions: positive = 2, zero = 1, negative = 0.</p><ul><li><strong>Factoring:</strong> find two numbers that multiply to ac and add to b</li><li><strong>Quadratic formula:</strong> x = [&minus;b &plusmn; &radic;(b&sup2; &minus; 4ac)] / 2a</li><li><strong>Vertex form:</strong> y = a(x &minus; h)&sup2; + k, vertex at (h, k)</li></ul><div class='formula'>x = [&minus;b &plusmn; &radic;(b&sup2; &minus; 4ac)] / 2a</div>",
+   problems:[
+    {q:"What are the solutions to x&sup2; &minus; 5x + 6 = 0?", ch:["x = 2 and x = 3","x = &minus;2 and x = &minus;3","x = 1 and x = 6","x = &minus;1 and x = 6"], ans:0, exp:"Factor: (x&minus;2)(x&minus;3) = 0 &rarr; x = 2 or x = 3."},
+    {q:"The vertex of y = (x &minus; 3)&sup2; + 5 is:", ch:["(3, 5)","(&minus;3, 5)","(5, 3)","(3, &minus;5)"], ans:0, exp:"Vertex form y = a(x&minus;h)&sup2; + k has vertex (h, k) = (3, 5)."},
+    {q:"How many real solutions does x&sup2; + 4x + 6 = 0 have?", ch:["0","1","2","Cannot determine"], ans:0, exp:"Discriminant: 4&sup2; &minus; 4(1)(6) = 16 &minus; 24 = &minus;8 &lt; 0. No real solutions."},
+    {q:"If x&sup2; &minus; 9 = 0, what are the possible values of x?", ch:["x = 9 only","x = 3 only","x = 3 and x = &minus;3","x = &plusmn;9"], ans:2, exp:"Difference of squares: (x&minus;3)(x+3) = 0 &rarr; x = &plusmn;3."},
+    {q:"A ball's height is h = &minus;16t&sup2; + 64t + 5. What is the maximum height?", ch:["64 ft","69 ft","80 ft","85 ft"], ans:1, exp:"Vertex at t = &minus;64/(2&times;&minus;16) = 2. h(2) = &minus;64 + 128 + 5 = 69 ft."},
+    {q:"Which equation has roots at x = &minus;1 and x = 5?", ch:["x&sup2; &minus; 4x &minus; 5 = 0","x&sup2; + 4x &minus; 5 = 0","x&sup2; &minus; 4x + 5 = 0","x&sup2; + 6x + 5 = 0"], ans:0, exp:"(x+1)(x&minus;5) = x&sup2; &minus; 4x &minus; 5 = 0."}
+   ]},
+  {title:"Polynomial Operations", summary:"Expanding, factoring, and understanding zeros",
+   concept:"<p>The SAT tests polynomial arithmetic and the relationship between factors and zeros. If (x &minus; a) is a factor of a polynomial, then a is a zero (the graph crosses the x-axis there).</p><ul><li>FOIL: (a+b)(c+d) = ac + ad + bc + bd</li><li>(a+b)&sup2; = a&sup2; + 2ab + b&sup2;; (a&minus;b)&sup2; = a&sup2; &minus; 2ab + b&sup2;</li><li>(a+b)(a&minus;b) = a&sup2; &minus; b&sup2; (difference of squares)</li><li>If (x &minus; r) is a factor, then f(r) = 0</li></ul>",
+   problems:[
+    {q:"What is (x + 3)(x &minus; 5)?", ch:["x&sup2; &minus; 2x &minus; 15","x&sup2; + 2x &minus; 15","x&sup2; &minus; 2x + 15","x&sup2; + 8x &minus; 15"], ans:0, exp:"FOIL: x&sup2; &minus; 5x + 3x &minus; 15 = x&sup2; &minus; 2x &minus; 15."},
+    {q:"If (x &minus; 2) is a factor of f(x), which must be true?", ch:["f(&minus;2) = 0","f(2) = 0","f(0) = 2","f(6) = 0"], ans:1, exp:"If (x&minus;2) is a factor, then x=2 is a root, so f(2) = 0."},
+    {q:"Which is equivalent to (2x + 3)&sup2;?", ch:["4x&sup2; + 9","4x&sup2; + 6x + 9","4x&sup2; + 12x + 9","2x&sup2; + 12x + 9"], ans:2, exp:"(2x+3)&sup2; = 4x&sup2; + 2(2x)(3) + 9 = 4x&sup2; + 12x + 9."},
+    {q:"A polynomial has roots at x = &minus;2, x = 0, x = 4. Which is a possible expression?", ch:["x(x+2)(x&minus;4)","x(x&minus;2)(x+4)","(x+2)(x)(x+4)","x&sup2;(x&minus;4)"], ans:0, exp:"Roots at &minus;2, 0, 4 &rarr; factors (x+2), x, (x&minus;4)."},
+    {q:"What is (3x&sup2; + 2x &minus; 1) &minus; (x&sup2; &minus; 3x + 4)?", ch:["2x&sup2; + 5x &minus; 5","2x&sup2; &minus; x + 3","4x&sup2; &minus; x &minus; 5","2x&sup2; + 5x + 3"], ans:0, exp:"(3&minus;1)x&sup2; + (2+3)x + (&minus;1&minus;4) = 2x&sup2; + 5x &minus; 5."}
+   ]},
+  {title:"Exponential Functions", summary:"Growth, decay, and interpreting exponential models",
+   concept:"<p>Exponential functions have the form <strong>f(x) = a &middot; b&sup x;</strong>, where a is the initial value and b is the growth/decay factor. The SAT commonly asks you to interpret what parts of the model represent in context.</p><ul><li><strong>b &gt; 1:</strong> exponential growth; <strong>0 &lt; b &lt; 1:</strong> exponential decay</li><li>Growth rate r: b = 1 + r; Decay rate r: b = 1 &minus; r</li><li>Exponential functions always eventually outgrow any polynomial function</li></ul><div class='formula'>f(x) = a(1 + r)&sup x; (growth) &nbsp;|&nbsp; f(x) = a(1 &minus; r)&sup x; (decay)</div>",
+   problems:[
+    {q:"Bacteria population of 500 doubles every hour. Which models population after t hours?", ch:["P = 500t&sup2;","P = 500(2)&sup t;","P = 500 + 2t","P = 2(500)&sup t;"], ans:1, exp:"Doubling = multiply by 2 each period: P = 500 &middot; 2&sup t;."},
+    {q:"A car worth $24,000 depreciates 15% per year. Value after 3 years?", ch:["$24,000(0.15)&sup3;","$24,000(0.85)&sup3;","$24,000(1.15)&sup3;","$24,000 &minus; 3(0.15)"], ans:1, exp:"Decay factor = 1 &minus; 0.15 = 0.85. Value = 24,000(0.85)&sup3;."},
+    {q:"In f(x) = 3(1.08)&sup x;, what does 1.08 represent?", ch:["The starting value","8% decrease per period","8% increase per period","Total after x periods"], ans:2, exp:"b = 1.08 = 1 + 0.08, so this represents 8% growth per period."},
+    {q:"Which grows faster for large x: f(x) = 100x&sup2; or g(x) = 2&sup x;?", ch:["f(x), larger coefficient","g(x), exponentials outgrow polynomials","f(x), degree 2 wins","Same rate"], ans:1, exp:"Exponential functions always eventually outgrow polynomial functions regardless of coefficients."},
+    {q:"If f(0) = 4 and f(1) = 12, and f is exponential, what is f(3)?", ch:["36","108","144","324"], ans:1, exp:"Base b = 12/4 = 3. f(x) = 4 &middot; 3&sup x;. f(3) = 4 &middot; 27 = 108."}
+   ]},
+  {title:"Rational & Radical Equations", summary:"Solving equations with fractions and square roots",
+   concept:"<p>Both types require checking for <strong>extraneous solutions</strong> — values that satisfy your algebra but not the original equation. Always verify your answers.</p><ul><li><strong>Rational equations:</strong> multiply both sides by the LCD to clear denominators. Check that solutions don't make any denominator zero.</li><li><strong>Radical equations:</strong> isolate the radical, then square both sides. Squaring can introduce false solutions &mdash; always check.</li></ul><div class='formula'>&radic;(f(x)) = g(x) &rarr; f(x) = [g(x)]&sup2; &rarr; CHECK solutions!</div>",
+   problems:[
+    {q:"What is the solution to &radic;(x + 3) = 5?", ch:["x = 2","x = 22","x = 28","x = 8"], ans:1, exp:"Square both sides: x + 3 = 25 &rarr; x = 22. Check: &radic;25 = 5 &check;"},
+    {q:"Solve: 3/x = 6/(x+2)", ch:["x = 2","x = &minus;2","x = 3","x = 6"], ans:0, exp:"Cross multiply: 3(x+2) = 6x &rarr; 3x + 6 = 6x &rarr; x = 2. Check: x &ne; 0 &check;"},
+    {q:"Which value is extraneous for &radic;(2x &minus; 1) = x &minus; 2?", ch:["x = 5","x = 1","x = 3","x = 0"], ans:1, exp:"x=1: &radic;1 = 1, but x&minus;2 = &minus;1. Since 1 &ne; &minus;1, x=1 is extraneous."},
+    {q:"What is x if (x+1)/(x&minus;3) = 2?", ch:["x = 5","x = 7","x = 3","x = &minus;5"], ans:1, exp:"x+1 = 2(x&minus;3) &rarr; x+1 = 2x&minus;6 &rarr; 7 = x. Check: x &ne; 3 &check;"},
+    {q:"If &radic;(3x + 4) = 4, what is x?", ch:["4","12/3","16/3","8"], ans:0, exp:"Square: 3x + 4 = 16 &rarr; 3x = 12 &rarr; x = 4. Check: &radic;16 = 4 &check;"}
+   ]},
+  {title:"Function Notation & Transformations", summary:"Evaluating, composing, and transforming functions",
+   concept:"<p>Function notation f(x) means &ldquo;the output when input is x.&rdquo; The SAT tests evaluation, composition, and graphical transformations.</p><ul><li><strong>Evaluate:</strong> f(3) = plug in x = 3</li><li><strong>Composition:</strong> f(g(x)) = apply g first, then f to that result</li><li><strong>Transformations:</strong> f(x)+k shifts up; f(x+k) shifts left; &minus;f(x) reflects over x-axis; a&middot;f(x) stretches vertically</li><li><strong>Domain:</strong> valid inputs; <strong>Range:</strong> all possible outputs</li></ul>",
+   problems:[
+    {q:"If f(x) = 2x&sup2; &minus; 3, what is f(&minus;2)?", ch:["&minus;11","5","&minus;5","11"], ans:1, exp:"f(&minus;2) = 2(4) &minus; 3 = 8 &minus; 3 = 5."},
+    {q:"If f(x) = x + 2 and g(x) = 3x, what is f(g(4))?", ch:["14","18","10","26"], ans:0, exp:"g(4) = 12. f(12) = 12 + 2 = 14."},
+    {q:"The graph of y = f(x) passes through (3, 7). What point is on y = f(x &minus; 2)?", ch:["(1, 7)","(3, 5)","(5, 7)","(5, 9)"], ans:2, exp:"f(x&minus;2) shifts the graph RIGHT by 2. (3,7) becomes (5,7)."},
+    {q:"What is the domain of f(x) = 1/(x &minus; 4)?", ch:["All reals","All reals except x = 4","x &gt; 4","x &ge; 0"], ans:1, exp:"Denominator cannot be zero: x &minus; 4 &ne; 0, so x &ne; 4."},
+    {q:"If h(t) = 4t &minus; 1 and h(k) = 11, what is k?", ch:["2","3","4","5"], ans:1, exp:"4k &minus; 1 = 11 &rarr; 4k = 12 &rarr; k = 3."}
+   ]}
+ ]},
+{id:2, title:"Problem Solving & Data Analysis", gradient:"linear-gradient(135deg,#FF4A6B,#c9184a)", dot:"#FF4A6B",
+ desc:"Ratios, percents, statistics, probability, and data interpretation. Heavy on real-world context and reading graphs/tables.",
+ tags:["~5–7 Questions","~15% of Score","Context-Heavy"],
+ lessons:[
+  {title:"Ratios, Rates & Proportions", summary:"Setting up and solving proportional relationships",
+   concept:"<p>A ratio compares two quantities; a rate is a ratio with different units. Proportions set two ratios equal. Look for 'per,' 'for every,' and 'at the same rate' as signals to set up a proportion.</p><ul><li>Cross-multiplication: if a/b = c/d, then ad = bc</li><li>Unit conversions: multiply by conversion fractions so units cancel</li><li>Scale problems: set up a proportion between scale and actual measurements</li></ul><div class='formula'>a/b = c/d &rarr; ad = bc</div>",
+   problems:[
+    {q:"If 4 notebooks cost $10, how much do 10 notebooks cost?", ch:["$20","$22","$25","$28"], ans:2, exp:"4/10 = 10/x &rarr; x = $25."},
+    {q:"A car travels 240 miles in 4 hours. At this rate, how far in 7 hours?", ch:["360 mi","400 mi","420 mi","480 mi"], ans:2, exp:"Rate = 60 mph. 60 &times; 7 = 420 miles."},
+    {q:"A recipe uses 2 cups flour per 3 cups sugar. For 9 cups sugar, how much flour?", ch:["4","5","6","7"], ans:2, exp:"2/3 = x/9 &rarr; x = 6."},
+    {q:"On a map, 1 inch = 50 miles. Two cities are 3.5 inches apart. Actual distance?", ch:["150 mi","175 mi","200 mi","250 mi"], ans:1, exp:"3.5 &times; 50 = 175 miles."},
+    {q:"A worker earns $15/hour. Hours needed to earn $337.50?", ch:["20","22.5","25","27.5"], ans:1, exp:"337.50 &divide; 15 = 22.5 hours."}
+   ]},
+  {title:"Percentages", summary:"Percent change, percent of a value, and reverse percent",
+   concept:"<p>Percentages appear constantly in word problems involving prices, growth rates, and surveys.</p><ul><li><strong>Percent of a value:</strong> multiply by the decimal (30% of 80 = 0.30 &times; 80)</li><li><strong>Percent change:</strong> [(New &minus; Old) / Old] &times; 100</li><li><strong>Reverse percent:</strong> if x is 120% of original, original = x &divide; 1.20</li><li><strong>Successive changes multiply:</strong> +20% then &minus;20% = &times;1.20 &times; 0.80 = &times;0.96 (&minus;4%)</li></ul><div class='formula'>% Change = [(New &minus; Old) / Old] &times; 100</div>",
+   problems:[
+    {q:"A jacket costs $80, on sale for 25% off. Sale price?", ch:["$20","$55","$60","$65"], ans:2, exp:"Discount = 0.25 &times; 80 = $20. Sale price = 80 &minus; 20 = $60."},
+    {q:"Population grew from 500 to 650. Percent increase?", ch:["25%","30%","35%","40%"], ans:1, exp:"[(650&minus;500)/500] &times; 100 = 30%."},
+    {q:"After a 20% increase, a price is $96. Original price?", ch:["$76.80","$80","$82","$85"], ans:1, exp:"Original &times; 1.20 = 96 &rarr; Original = 96/1.20 = $80."},
+    {q:"A price increases 10% then decreases 10%. Net change?", ch:["0%","1% increase","1% decrease","2% decrease"], ans:2, exp:"1.10 &times; 0.90 = 0.99 &rarr; 1% net decrease."},
+    {q:"A test has 40 questions. Sarah got 85% correct. How many right?", ch:["32","33","34","35"], ans:2, exp:"0.85 &times; 40 = 34."}
+   ]},
+  {title:"Statistics: Mean, Median, Mode & Range", summary:"Measures of center, spread, and standard deviation",
+   concept:"<p>The SAT tests descriptive statistics in context, often asking what happens when values are added or removed.</p><ul><li><strong>Mean:</strong> sum &divide; count. Sensitive to outliers.</li><li><strong>Median:</strong> middle value when ordered. Resistant to outliers.</li><li><strong>Mode:</strong> most frequent; <strong>Range:</strong> max &minus; min</li><li><strong>Standard deviation:</strong> measures spread. Larger SD = more spread out. The SAT asks you to compare or interpret it, not calculate it.</li></ul>",
+   problems:[
+    {q:"What is the mean of: 4, 7, 8, 9, 12?", ch:["7","8","9","10"], ans:1, exp:"Sum = 40. 40 &divide; 5 = 8."},
+    {q:"An outlier of 100 is added to {3, 5, 7, 9, 11}. What happens?", ch:["Both mean and median increase greatly","Only mean increases significantly","Only median increases significantly","Both remain unchanged"], ans:1, exp:"Outliers pull the mean heavily but barely affect the median."},
+    {q:"A student scores 72, 85, 90, 68, 95. What score on test 6 gives mean = 82?", ch:["78","80","82","84"], ans:2, exp:"Total needed = 82 &times; 6 = 492. Current total = 410. Need: 492 &minus; 410 = 82."},
+    {q:"Which measure of center is least affected by extreme outliers?", ch:["Mean","Median","Mode","Range"], ans:1, exp:"Median only depends on the middle value(s), so outliers barely move it."},
+    {q:"Dataset A: {10,10,10,10,10}. Dataset B: {2,6,10,14,18}. Which has greater standard deviation?", ch:["Dataset A","Dataset B","Equal","Cannot determine"], ans:1, exp:"Dataset A has zero spread. Dataset B is spread out. SD measures spread &mdash; B has higher SD."}
+   ]},
+  {title:"Probability & Two-Way Tables", summary:"Basic probability and reading contingency tables",
+   concept:"<p>Probability = favorable outcomes &divide; total outcomes. The SAT frequently uses two-way tables that cross-tabulate two categories.</p><ul><li><strong>P(A and B):</strong> both events occur simultaneously</li><li><strong>P(A or B):</strong> P(A) + P(B) &minus; P(A and B)</li><li><strong>Conditional probability P(A|B):</strong> restrict to group B, then find fraction with A. Use the row/column total as your new denominator.</li></ul><div class='formula'>P(A|B) = P(A and B) / P(B)</div>",
+   problems:[
+    {q:"A bag has 4 red, 3 blue, 5 green marbles. Probability of drawing blue?", ch:["1/4","3/12","1/3","3/14"], ans:0, exp:"P(blue) = 3/12 = 1/4."},
+    {q:"In a survey of 200 students, 80 play sports. Probability a student plays sports?", ch:["0.3","0.4","0.5","0.6"], ans:1, exp:"80/200 = 0.4."},
+    {q:"60 students play chess, 40 play checkers, 20 play both (out of 100). P(chess OR checkers)?", ch:["0.6","0.7","0.8","1.0"], ans:2, exp:"P = (60 + 40 &minus; 20)/100 = 80/100 = 0.8."},
+    {q:"Of 150 people, 90 own a car. Of car owners, 60 also own a bike. P(bike | car)?", ch:["0.40","0.60","0.67","0.50"], ans:2, exp:"P(bike|car) = 60/90 = 2/3 &asymp; 0.667."},
+    {q:"A fair die is rolled twice. P(getting 4 both times)?", ch:["1/6","1/12","1/36","1/18"], ans:2, exp:"(1/6)(1/6) = 1/36."}
+   ]},
+  {title:"Scatterplots & Data Interpretation", summary:"Correlation, lines of best fit, and reading graphs",
+   concept:"<p>The SAT presents data in scatterplots, bar graphs, and histograms. Key skills to master:</p><ul><li><strong>Correlation direction:</strong> positive (both increase), negative (one increases as other decreases), or none</li><li><strong>Line of best fit:</strong> use it to predict values. Extrapolation (predicting beyond data range) is less reliable.</li><li><strong>Residual:</strong> actual &minus; predicted. Positive residual = point is above the line.</li><li><strong>Correlation &ne; causation</strong></li></ul>",
+   problems:[
+    {q:"As study hours increase, test scores increase. This indicates:", ch:["Causation","Negative correlation","Positive correlation","No relationship"], ans:2, exp:"Both variables increase together &rarr; positive correlation. This alone doesn't prove causation."},
+    {q:"Line of best fit: y = 2.5x + 10. Predicted y when x = 8?", ch:["28","30","32","34"], ans:1, exp:"y = 2.5(8) + 10 = 20 + 10 = 30."},
+    {q:"A data point is at (5, 35). Line of best fit predicts y = 30 at x = 5. Residual?", ch:["&minus;5","5","&minus;30","30"], ans:1, exp:"Residual = actual &minus; predicted = 35 &minus; 30 = 5. Positive means above the line."},
+    {q:"Cities with more libraries have lower crime rates. This means:", ch:["Libraries reduce crime","Positive correlation between libraries and crime","Negative correlation between libraries and crime","Data is invalid"], ans:2, exp:"Libraries increase &rarr; crime decreases &rarr; negative correlation. Doesn't prove causation."},
+    {q:"A histogram shows most scores between 70&ndash;80 with a few scores near 30. The distribution is:", ch:["Symmetric","Left-skewed","Right-skewed","Bimodal"], ans:1, exp:"Most data is high (right) with a long tail to the left &rarr; left-skewed (negatively skewed)."}
+   ]},
+  {title:"Sampling, Inference & Margin of Error", summary:"Drawing valid conclusions from data",
+   concept:"<p>The SAT tests whether you can evaluate statistical claims and identify valid conclusions.</p><ul><li><strong>Representative sample:</strong> randomly selected from the target population. Non-random = biased.</li><li><strong>Margin of error:</strong> the &plusmn; range. '45% &plusmn; 3%' means the true value is likely between 42% and 48%.</li><li><strong>Scope of inference:</strong> you can only generalize to the population actually sampled.</li><li>Larger sample &rarr; smaller margin of error &rarr; more reliable estimate</li></ul>",
+   problems:[
+    {q:"A poll of students at one school finds 60% prefer online learning. Which is valid?", ch:["60% of all teens prefer online learning","60% of students at that school prefer it","Most people prefer online learning","National average is 60%"], ans:1, exp:"You can only generalize to the population sampled &mdash; that school's students."},
+    {q:"A survey result is 52% &plusmn; 4%. Which value is OUTSIDE the plausible range?", ch:["50%","54%","57%","48%"], ans:2, exp:"Range: 48% to 56%. The value 57% falls outside this range."},
+    {q:"Which sample gives the most reliable estimate of U.S. voter preferences?", ch:["500 people from one city","1,000 random registered voters nationwide","All voters in California","Researcher's friends and family"], ans:1, exp:"A large, random, nationally representative sample is most reliable."},
+    {q:"A study finds breakfast eaters score higher on tests. A reporter says 'breakfast makes you smarter.' This is:", ch:["Valid &mdash; proves causation","Invalid &mdash; correlation doesn't equal causation","Valid &mdash; large sample","Invalid &mdash; biased sample"], ans:1, exp:"Observational studies show correlation, not causation."},
+    {q:"To decrease margin of error, a researcher should:", ch:["Use smaller sample","Use biased sample","Increase sample size","Change questions"], ans:2, exp:"Larger sample &rarr; smaller margin of error &rarr; more precise estimates."}
+   ]}
+ ]},
+{id:3, title:"Geometry & Trigonometry", gradient:"linear-gradient(135deg,#7B5EA7,#4361ee)", dot:"#7B5EA7",
+ desc:"Area, perimeter, volume, angles, triangles, circles, and basic trig. The SAT provides a formula sheet — know when to use each formula.",
+ tags:["~5–7 Questions","~15% of Score","Formula-Heavy"],
+ lessons:[
+  {title:"Lines, Angles & Triangles", summary:"Angle relationships and triangle properties",
+   concept:"<p>Angle rules form the foundation of SAT geometry. Know these cold:</p><ul><li><strong>Supplementary:</strong> sum to 180&deg;; <strong>Complementary:</strong> sum to 90&deg;</li><li><strong>Vertical angles:</strong> always equal</li><li><strong>Parallel lines + transversal:</strong> alternate interior, alternate exterior, and corresponding angles are equal; co-interior angles sum to 180&deg;</li><li><strong>Triangle angle sum:</strong> 180&deg;</li><li><strong>Exterior angle:</strong> equals sum of the two non-adjacent interior angles</li><li><strong>Isosceles triangle:</strong> base angles are equal</li></ul>",
+   problems:[
+    {q:"Two parallel lines are cut by a transversal. One angle is 65&deg;. What is its co-interior angle?", ch:["65&deg;","115&deg;","25&deg;","180&deg;"], ans:1, exp:"Co-interior angles are supplementary: 180 &minus; 65 = 115&deg;."},
+    {q:"A triangle has angles 45&deg; and 80&deg;. What is the third angle?", ch:["45&deg;","55&deg;","75&deg;","80&deg;"], ans:1, exp:"180 &minus; 45 &minus; 80 = 55&deg;."},
+    {q:"An exterior angle of a triangle is 110&deg;. The two non-adjacent interior angles are equal. Each is:", ch:["35&deg;","45&deg;","55&deg;","70&deg;"], ans:2, exp:"Exterior angle = sum of remote interior angles. Each = 110&deg;/2 = 55&deg;."},
+    {q:"Two lines intersect. One angle is 130&deg;. What is the vertically opposite angle?", ch:["50&deg;","130&deg;","180&deg;","90&deg;"], ans:1, exp:"Vertical angles are equal: 130&deg;."},
+    {q:"An isosceles triangle has a vertex angle of 40&deg;. What are the base angles?", ch:["40&deg; each","70&deg; each","80&deg; each","140&deg; each"], ans:1, exp:"Base angles are equal: (180 &minus; 40)/2 = 70&deg; each."}
+   ]},
+  {title:"Area & Perimeter", summary:"Computing area and perimeter for common shapes",
+   concept:"<p>The SAT provides a reference sheet. Know when to apply each formula and watch for diameter vs. radius (r = d/2).</p><ul><li><strong>Rectangle:</strong> A = lw, P = 2l + 2w</li><li><strong>Triangle:</strong> A = &frac12;bh</li><li><strong>Circle:</strong> A = &pi;r&sup2;, C = 2&pi;r</li><li><strong>Trapezoid:</strong> A = &frac12;(b&sub1; + b&sub2;)h</li><li>Composite figures: break into known shapes and add or subtract areas</li></ul>",
+   problems:[
+    {q:"A circle has radius 6. What is its area?", ch:["6&pi;","12&pi;","36&pi;","72&pi;"], ans:2, exp:"A = &pi;r&sup2; = &pi;(36) = 36&pi;."},
+    {q:"A triangle has base 10 and height 8. What is its area?", ch:["40","80","20","44"], ans:0, exp:"A = &frac12;(10)(8) = 40."},
+    {q:"A rectangle has area 48 and length 8. What is its perimeter?", ch:["20","22","28","30"], ans:2, exp:"Width = 48/8 = 6. Perimeter = 2(8+6) = 28."},
+    {q:"A trapezoid has parallel sides 5 and 9, height 4. Area?", ch:["28","32","36","40"], ans:0, exp:"A = &frac12;(5+9)(4) = &frac12;(14)(4) = 28."},
+    {q:"A square is inscribed in a circle with radius 5. Area of the square?", ch:["25","50","100","200"], ans:1, exp:"Square diagonal = diameter = 10. Side = 10/&radic;2. Area = (10/&radic;2)&sup2; = 50."}
+   ]},
+  {title:"Volume & 3D Geometry", summary:"Volume formulas and surface area",
+   concept:"<p>Volume formulas are provided on the SAT reference sheet. Know what each variable means.</p><ul><li><strong>Rectangular prism:</strong> V = lwh</li><li><strong>Cylinder:</strong> V = &pi;r&sup2;h</li><li><strong>Cone:</strong> V = &frac13;&pi;r&sup2;h</li><li><strong>Sphere:</strong> V = (4/3)&pi;r&sup3;</li><li><strong>Pyramid:</strong> V = &frac13;(base area)(h)</li><li>Half a solid = multiply volume by &frac12;</li></ul>",
+   problems:[
+    {q:"A cylinder has radius 3 and height 7. Volume?", ch:["21&pi;","42&pi;","63&pi;","126&pi;"], ans:2, exp:"V = &pi;(3&sup2;)(7) = 63&pi;."},
+    {q:"A cone and cylinder share the same radius and height. Cone volume is what fraction of cylinder?", ch:["1/2","1/3","2/3","3/4"], ans:1, exp:"V&sub;cone = (1/3)&pi;r&sup2;h = (1/3) &times; V&sub;cylinder."},
+    {q:"A box has dimensions 4 &times; 5 &times; 6. Volume?", ch:["60","100","120","150"], ans:2, exp:"V = 4 &times; 5 &times; 6 = 120."},
+    {q:"A sphere has volume 36&pi;. What is its radius?", ch:["2","3","4","6"], ans:1, exp:"(4/3)&pi;r&sup3; = 36&pi; &rarr; r&sup3; = 27 &rarr; r = 3."},
+    {q:"A pyramid has a square base of side 6 and height 4. Volume?", ch:["48","72","96","144"], ans:0, exp:"V = &frac13;(6&sup2;)(4) = &frac13;(36)(4) = 48."}
+   ]},
+  {title:"Right Triangles & Pythagorean Theorem", summary:"Special triangles, Pythagorean theorem, and triples",
+   concept:"<p>Memorize these — they save enormous time on the SAT:</p><ul><li><strong>Pythagorean Theorem:</strong> a&sup2; + b&sup2; = c&sup2; (c = hypotenuse)</li><li><strong>Common triples:</strong> 3-4-5, 5-12-13, 8-15-17 (and multiples like 6-8-10)</li><li><strong>45-45-90:</strong> sides are x, x, x&radic;2</li><li><strong>30-60-90:</strong> sides are x (opp 30&deg;), x&radic;3 (opp 60&deg;), 2x (hypotenuse)</li></ul><div class='formula'>a&sup2; + b&sup2; = c&sup2; &nbsp;|&nbsp; 45-45-90: x, x, x&radic;2 &nbsp;|&nbsp; 30-60-90: x, x&radic;3, 2x</div>",
+   problems:[
+    {q:"A right triangle has legs 6 and 8. What is the hypotenuse?", ch:["10","11","12","14"], ans:0, exp:"6-8-10 is a 3-4-5 triple scaled by 2. Or: &radic;(36+64) = &radic;100 = 10."},
+    {q:"A 45-45-90 triangle has hypotenuse 10. Length of each leg?", ch:["5","5&radic;2","10&radic;2","10/&radic;2"], ans:1, exp:"Leg = hypotenuse/&radic;2 = 10/&radic;2 = 5&radic;2."},
+    {q:"In a 30-60-90 triangle, the shortest side is 4. What is the hypotenuse?", ch:["4&radic;2","4&radic;3","8","8&radic;3"], ans:2, exp:"Shortest side is opposite 30&deg;. Hypotenuse = 2 &times; shortest = 8."},
+    {q:"A ladder 13 ft long leans against a wall. The base is 5 ft from the wall. Height reached?", ch:["8 ft","10 ft","11 ft","12 ft"], ans:3, exp:"5-12-13 Pythagorean triple. The height is 12 ft."},
+    {q:"A rectangle has diagonal 17 and width 8. What is its length?", ch:["9","13","15","16"], ans:2, exp:"l&sup2; + 64 = 289 &rarr; l&sup2; = 225 &rarr; l = 15."}
+   ]},
+  {title:"Circles: Arcs, Sectors & Equations", summary:"Central angles, arc length, sector area, and circle equations",
+   concept:"<p>Circle problems test arc/sector calculations and the standard equation of a circle in the coordinate plane.</p><ul><li><strong>Arc length:</strong> (&theta;/360) &times; 2&pi;r</li><li><strong>Sector area:</strong> (&theta;/360) &times; &pi;r&sup2;</li><li><strong>Circle equation:</strong> (x &minus; h)&sup2; + (y &minus; k)&sup2; = r&sup2;, center (h, k), radius r</li><li><strong>Inscribed angle</strong> = half the central angle (or half the intercepted arc)</li></ul><div class='formula'>(x &minus; h)&sup2; + (y &minus; k)&sup2; = r&sup2;</div>",
+   problems:[
+    {q:"A circle has center (2, &minus;3) and radius 5. Its equation?", ch:["(x+2)&sup2;+(y&minus;3)&sup2;=5","(x&minus;2)&sup2;+(y+3)&sup2;=25","(x+2)&sup2;+(y+3)&sup2;=25","(x&minus;2)&sup2;+(y&minus;3)&sup2;=25"], ans:1, exp:"(x&minus;2)&sup2; + (y&minus;(&minus;3))&sup2; = 25 &rarr; (x&minus;2)&sup2; + (y+3)&sup2; = 25."},
+    {q:"A sector of a circle (r=6) has central angle 90&deg;. Area?", ch:["9&pi;","6&pi;","3&pi;","36&pi;"], ans:0, exp:"(90/360) &times; &pi;(36) = (1/4)(36&pi;) = 9&pi;."},
+    {q:"An arc on a circle (r=10) subtends 60&deg;. Arc length?", ch:["10&pi;/3","20&pi;/3","&pi;/3","5&pi;"], ans:0, exp:"(60/360) &times; 2&pi;(10) = (1/6)(20&pi;) = 10&pi;/3."},
+    {q:"What is the center of x&sup2; + y&sup2; &minus; 6x + 4y = 12?", ch:["(3, &minus;2)","(&minus;3, 2)","(6, &minus;4)","(3, 2)"], ans:0, exp:"Complete the square: (x&minus;3)&sup2; + (y+2)&sup2; = 25. Center: (3, &minus;2)."},
+    {q:"An inscribed angle intercepts an arc of 100&deg;. The inscribed angle measures:", ch:["100&deg;","50&deg;","200&deg;","25&deg;"], ans:1, exp:"Inscribed angle = half the intercepted arc = 100/2 = 50&deg;."}
+   ]},
+  {title:"Trigonometry", summary:"SOHCAHTOA, radians, and complementary angle identities",
+   concept:"<p>The SAT tests basic right triangle trig. Memorize SOH-CAH-TOA and the radian conversions for common angles.</p><ul><li><strong>SOH:</strong> sin &theta; = opposite/hypotenuse</li><li><strong>CAH:</strong> cos &theta; = adjacent/hypotenuse</li><li><strong>TOA:</strong> tan &theta; = opposite/adjacent</li><li><strong>Identity:</strong> sin&sup2;&theta; + cos&sup2;&theta; = 1</li><li><strong>Complementary:</strong> sin &theta; = cos(90&deg; &minus; &theta;)</li><li><strong>Radians:</strong> 30&deg;=&pi;/6, 45&deg;=&pi;/4, 60&deg;=&pi;/3, 90&deg;=&pi;/2, 180&deg;=&pi;</li></ul><div class='formula'>sin=opp/hyp &nbsp;|&nbsp; cos=adj/hyp &nbsp;|&nbsp; tan=opp/adj</div>",
+   problems:[
+    {q:"In a right triangle, opposite to &theta; = 7 and hypotenuse = 25. What is sin &theta;?", ch:["7/24","24/25","7/25","25/7"], ans:2, exp:"sin &theta; = opposite/hypotenuse = 7/25."},
+    {q:"If cos &theta; = 3/5 (acute angle), what is sin &theta;?", ch:["4/5","5/3","3/4","5/4"], ans:0, exp:"In a 3-4-5 triangle, adj=3, hyp=5, opp=4. sin &theta; = 4/5."},
+    {q:"What is 135&deg; in radians?", ch:["3&pi;/4","2&pi;/3","5&pi;/6","&pi;/4"], ans:0, exp:"135 &times; (&pi;/180) = 3&pi;/4."},
+    {q:"If sin(x&deg;) = cos(40&deg;), what is x?", ch:["40","50","60","70"], ans:1, exp:"sin(x&deg;) = cos(90&deg;&minus;x&deg;). So 90&minus;x = 40 &rarr; x = 50."},
+    {q:"Right triangle, 30&deg; angle, hypotenuse = 10. Side opposite 30&deg;?", ch:["5","5&radic;3","10&radic;3","10/&radic;3"], ans:0, exp:"sin(30&deg;) = 1/2. Opposite = 10 &times; 0.5 = 5."},
+    {q:"tan &theta; = 1, with 0&deg; &lt; &theta; &lt; 90&deg;. What is &theta;?", ch:["30&deg;","45&deg;","60&deg;","90&deg;"], ans:1, exp:"tan(45&deg;) = 1. Standard value to memorize."}
+   ]}
+ ]}
+]};
+
+let curMod = null, curLesIdx = null, curLesson = null, selChoices = {};
+
+function setPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function clearActiveNav() {
+  document.querySelectorAll('.nav-lesson').forEach(l => l.classList.remove('active'));
+}
+function showHome() {
+  setPage('home-page');
+  clearActiveNav();
+}
+function showModule(mi) {
+  curMod = mi;
+  const mod = COURSE.modules[mi];
+  const hdr = document.getElementById('moduleHeader');
+  hdr.style.background = mod.gradient;
+  hdr.innerHTML = '<div class="mod-header-tag">Module ' + (mi+1) + '</div><h2>' + mod.title + '</h2><p>' + mod.desc + '</p>';
+  const list = document.getElementById('lessonsList');
+  list.innerHTML = '';
+  mod.lessons.forEach(function(lesson, li) {
+    const card = document.createElement('div');
+    card.className = 'lesson-card';
+    card.innerHTML = '<div class="lesson-num" style="color:' + mod.dot + '">L' + (li+1) + '</div><div class="lesson-info"><h4>' + lesson.title + '</h4><p>' + lesson.summary + '</p></div><div class="lesson-arrow">&rarr;</div>';
+    card.addEventListener('click', function() { showLesson(mi, li); });
+    list.appendChild(card);
+  });
+  setPage('module-page');
+  document.getElementById('navMod' + mi).classList.add('open');
+}
+function showLesson(mi, li) {
+  curMod = mi; curLesIdx = li; curLesson = COURSE.modules[mi].lessons[li];
+  selChoices = {};
+  const mod = COURSE.modules[mi];
+  const content = document.getElementById('lessonContent');
+
+  let html = '<div class="lesson-header"><div><div class="lesson-badge" style="background:' + mod.dot + '">Module ' + (mi+1) + ' &middot; Lesson ' + (li+1) + '</div><h2>' + curLesson.title + '</h2></div></div>';
+  html += '<div class="concept-box"><h3>&#128218; Core Concept</h3>' + curLesson.concept + '</div>';
+  html += '<div class="practice-section"><h3>&#9999;&#65039; Practice Problems</h3>';
+  curLesson.problems.forEach(function(p, pi) {
+    html += '<div class="problem-card" id="pc' + pi + '"><div class="problem-num">Problem ' + (pi+1) + '</div><div class="problem-text">' + p.q + '</div><div class="choices" id="ch' + pi + '">';
+    p.ch.forEach(function(c, ci) {
+      html += '<div class="choice" id="c' + pi + '_' + ci + '"><div class="choice-letter">' + ['A','B','C','D'][ci] + '</div><div>' + c + '</div></div>';
+    });
+    html += '</div><button class="check-btn" id="ck' + pi + '">Check Answer</button><div class="explanation" id="ex' + pi + '"></div></div>';
+  });
+  html += '</div><div class="lesson-nav">';
+  if (li > 0) html += '<button class="nav-lesson-btn" id="prevBtn">&#8592; Previous</button>';
+  if (li < mod.lessons.length - 1) html += '<button class="nav-lesson-btn primary" id="nextBtn">Next Lesson &#8594;</button>';
+  else if (mi < COURSE.modules.length - 1) html += '<button class="nav-lesson-btn primary" id="nextBtn">Next Module &#8594;</button>';
+  else html += '<button class="nav-lesson-btn primary" id="nextBtn">&#8617; Back to Home</button>';
+  html += '</div>';
+
+  content.innerHTML = html;
+
+  // Add back button
+  const lhdr = content.querySelector('.lesson-header');
+  const backBtn = document.createElement('button');
+  backBtn.className = 'back-btn';
+  backBtn.innerHTML = '&#8617; Back to ' + mod.title;
+  backBtn.addEventListener('click', function() { showModule(mi); });
+  lhdr.appendChild(backBtn);
+
+  // Bind choice clicks
+  curLesson.problems.forEach(function(p, pi) {
+    p.ch.forEach(function(c, ci) {
+      document.getElementById('c' + pi + '_' + ci).addEventListener('click', function() { selectChoice(pi, ci); });
+    });
+    document.getElementById('ck' + pi).addEventListener('click', function() { checkAnswer(pi); });
+  });
+
+  // Bind nav buttons
+  const prevBtn = document.getElementById('prevBtn');
+  if (prevBtn) prevBtn.addEventListener('click', function() { showLesson(mi, li-1); });
+  const nextBtn = document.getElementById('nextBtn');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function() {
+      if (li < mod.lessons.length - 1) showLesson(mi, li+1);
+      else if (mi < COURSE.modules.length - 1) showModule(mi+1);
+      else showHome();
+    });
+  }
+
+  setPage('lesson-page');
+  clearActiveNav();
+  const navLink = document.getElementById('nl' + mi + '_' + li);
+  if (navLink) navLink.classList.add('active');
+  document.getElementById('navMod' + mi).classList.add('open');
+}
+
+function selectChoice(pi, ci) {
+  if (document.getElementById('pc' + pi).classList.contains('answered')) return;
+  selChoices[pi] = ci;
+  curLesson.problems[pi].ch.forEach(function(c, i) {
+    document.getElementById('c' + pi + '_' + i).classList.remove('selected');
+  });
+  document.getElementById('c' + pi + '_' + ci).classList.add('selected');
+  document.getElementById('ck' + pi).style.display = 'inline-block';
+}
+
+function checkAnswer(pi) {
+  const p = curLesson.problems[pi];
+  const sel = selChoices[pi];
+  if (sel === undefined) return;
+  const card = document.getElementById('pc' + pi);
+  card.classList.add('answered');
+  p.ch.forEach(function(c, ci) {
+    const el = document.getElementById('c' + pi + '_' + ci);
+    if (ci === p.ans) el.classList.add('correct');
+    else if (ci === sel) el.classList.add('wrong');
+    el.style.pointerEvents = 'none';
+  });
+  const expEl = document.getElementById('ex' + pi);
+  expEl.style.display = 'block';
+  if (sel === p.ans) {
+    expEl.className = 'explanation correct-exp';
+    expEl.innerHTML = '<strong>&#10003; Correct!</strong> ' + p.exp;
+  } else {
+    expEl.className = 'explanation wrong-exp';
+    expEl.innerHTML = '<strong>&#10007; Incorrect.</strong> ' + p.exp;
+  }
+  document.getElementById('ck' + pi).style.display = 'none';
+}
+
+// BUILD NAV
+function buildNav() {
+  const nav = document.getElementById('nav-content');
+  let totalL = 0, totalP = 0;
+  COURSE.modules.forEach(function(mod, mi) {
+    totalL += mod.lessons.length;
+    mod.lessons.forEach(function(l) { totalP += l.problems.length; });
+    const div = document.createElement('div');
+    div.className = 'nav-module';
+    const hdr = document.createElement('div');
+    hdr.className = 'nav-module-header';
+    hdr.innerHTML = '<div class="nav-mod-dot" style="background:' + mod.dot + '"></div><span>' + mod.title + '</span>';
+    const lessons = document.createElement('div');
+    lessons.className = 'nav-lessons';
+    lessons.id = 'navMod' + mi;
+    mod.lessons.forEach(function(lesson, li) {
+      const a = document.createElement('a');
+      a.className = 'nav-lesson';
+      a.id = 'nl' + mi + '_' + li;
+      a.textContent = lesson.title;
+      a.addEventListener('click', function() { showLesson(mi, li); });
+      lessons.appendChild(a);
+    });
+    hdr.addEventListener('click', function() { lessons.classList.toggle('open'); });
+    div.appendChild(hdr);
+    div.appendChild(lessons);
+    nav.appendChild(div);
+  });
+  document.getElementById('statLessons').textContent = totalL;
+  document.getElementById('statProblems').textContent = totalP;
+}
+
+// BUILD HOME GRID
+function buildHome() {
+  const grid = document.getElementById('modulesGrid');
+  COURSE.modules.forEach(function(mod, mi) {
+    const card = document.createElement('div');
+    card.className = 'module-card mc-' + (mi+1);
+    card.innerHTML = '<div class="mc-num">0' + (mi+1) + '</div><h3>' + mod.title + '</h3><p>' + mod.desc + '</p><div class="mc-meta">' + mod.tags.map(function(t){return '<span class="mc-tag">'+t+'</span>';}).join('') + '<span class="mc-tag">' + mod.lessons.length + ' Lessons</span></div>';
+    card.addEventListener('click', function() { showModule(mi); });
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('homeBtn').addEventListener('click', showHome);
+document.getElementById('menuToggle').addEventListener('click', function() {
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+buildNav();
+buildHome();
+</script>
+</body>
+</html>
